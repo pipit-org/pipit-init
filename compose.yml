@@ -1,0 +1,14 @@
+services:
+  pipit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: localhost/pipit:local
+    ports:
+      - "127.0.0.1:3000:3000" # chat
+      - "127.0.0.1:8080:8080" # API (balanceador)
+    volumes:
+      - pipit-data:/data
+
+volumes:
+  pipit-data:
